@@ -1,6 +1,6 @@
 # CleanCSS feature comparison
 
-Audited 2026-12-11 against https://www.cleancss.com/ and the tools registered in this fork. Related CleanCSS pages are grouped into one row; equivalence is functional, not a claim of identical output or feature sets.
+Audited 2026-12-11 against https://www.cleancss.com/ and the tools registered in this fork. The homepage advertises 83 entries (including repeated links and related external sites). Related CleanCSS pages are grouped into one row; equivalence is functional, not a claim of identical output or feature sets.
 
 | CleanCSS feature(s) | Existing or added tool |
 | --- | --- |
@@ -15,7 +15,6 @@ Audited 2026-12-11 against https://www.cleancss.com/ and the tools registered in
 | CSS sprite generation | New: CSS Sprite Generator |
 | Epoch / Unix timestamps | Date Time Converter |
 | Website speed test | Missing: requires target-site/network measurements; arbitrary cross-origin testing cannot be done reliably on Pages |
-| Permissions calculator | Chmod Calculator |
 | CSV to JSON, TSV, XML | CSV to JSON, CSV to Data |
 | JSON to CSV, TSV, XML | JSON to CSV, JSON to Data, JSON to XML |
 | CSV to HTML, JSON to HTML, XML to HTML/CSV/TSV | New: Data Table Converter (flat records; nested JSON values serialized as JSON) |
@@ -42,7 +41,10 @@ Audited 2026-12-11 against https://www.cleancss.com/ and the tools registered in
 | Default router settings | Missing: curated and maintained model database required |
 | User manuals | Missing: searchable document catalogue required |
 | My IP | My IP |
-| MAC address search | MAC Address Lookup |
+| Is It Up Or Down | HTTPS Tester and URL Redirection Checker partially cover reachability, but use a companion network service; no independent public outage monitor |
+| Keyword Tool (SEO) | Missing: keyword suggestions can be generated locally, but real search volume and CPC require an external data source |
+
+Additional related Dan’s Tools utilities, not separate entries on the CleanCSS homepage: permissions calculator (Chmod Calculator), MAC address search (MAC Address Lookup).
 
 ## Initial implementation limitations
 
