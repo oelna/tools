@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
 
+
+## 2026-12-11 — Invoices and code formatting
+
+- Add XRechnung Validator (Preflight): local namespace-aware UBL Invoice, UBL CreditNote and CII checks for selected XRechnung 3.0 fields, with a downloadable report. Not full XSD or KoSIT Schematron validation.
+- Improve the existing EPC QR Code Generator and add the Girocode route alias: enforce payload limits, validate payment fields, use a black-on-white QR code and export PNG, SVG and text.
+- Improve the existing CSS, HTML and JavaScript prettifiers with shared formatting controls, tab indentation by default, configurable spaces and line break preservation.
+- Add unit tests for the new preflight, payment payload and formatting logic. No new dependencies or backend services.
+
 ## 2026-12-11 — Local tools collection
 
 ### Added
