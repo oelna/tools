@@ -1,0 +1,4 @@
+tools:
+  xml-text-utilities:
+    title: "XML Text Utilities"
+    description: "Escape and unescape XML entities or extract text from XML markup."

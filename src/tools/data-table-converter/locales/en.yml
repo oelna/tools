@@ -1,0 +1,4 @@
+tools:
+  data-table-converter:
+    title: "Data Table Converter"
+    description: "Convert CSV, JSON and flat XML records to HTML tables, CSV or TSV."

@@ -1,0 +1,4 @@
+tools:
+  html-css-js-playground:
+    title: "HTML/CSS/JS Playground"
+    description: "Run HTML, CSS and JavaScript snippets in an isolated browser preview."

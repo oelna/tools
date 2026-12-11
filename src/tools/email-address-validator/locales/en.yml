@@ -1,0 +1,4 @@
+tools:
+  email-address-validator:
+    title: "Email Address Validator"
+    description: "Check email address syntax locally without contacting mail servers."

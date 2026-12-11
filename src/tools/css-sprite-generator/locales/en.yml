@@ -1,0 +1,4 @@
+tools:
+  css-sprite-generator:
+    title: "CSS Sprite Generator"
+    description: "Combine local images into a PNG sprite sheet and generate CSS background positions."

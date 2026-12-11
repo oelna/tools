@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+
+## 2026-12-11 — Local tools collection
+
+### Added
+
+- HTML/CSS/JS Playground: manually executed, sandboxed browser preview.
+- CSS Sprite Generator: local raster image packing, PNG and CSS export.
+- Data Table Converter: CSV, JSON and flat XML to HTML, CSV or TSV.
+- XML Text Utilities: entity encoding/decoding and XML text extraction.
+- Email Address Validator: conventional ASCII syntax checks (not mailbox verification).
+- Unit tests for conversion, validation, sprite layout and playground document generation.
+
+All five tools use the existing registry and UI components, require no new npm dependencies or services, and ship with English metadata. See `docs/cleancss-comparison.md` for coverage and remaining gaps.
+
 ## Version 2026.11.22
 
 ### Features
