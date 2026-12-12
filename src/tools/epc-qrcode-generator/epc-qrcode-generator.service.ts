@@ -13,8 +13,11 @@ export type Payment = {
 const eea = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE'.split(' '));
 
 function validateField(value: string, limit: number, label: string) {
-	if (/[\r\n\x00-\x1f\x7f]/.test(value)) {
-		throw new Error(label + ' must not contain control characters or line breaks.');
+	for (const char of value) {
+		const code = char.charCodeAt(0);
+		if (code < 32 || code === 127) {
+			throw new Error(label + ' must not contain control characters or line breaks.');
+		}
 	}
 	if ([...value].length > limit) {
 		throw new Error(label + ' exceeds ' + limit + ' characters.');

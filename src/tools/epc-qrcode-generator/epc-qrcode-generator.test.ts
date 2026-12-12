@@ -19,4 +19,13 @@ describe('EPC Girocode payload', () => {
 		expect(() => buildEpcPayload({ ...payment, remittance: '界'.repeat(140) })).toThrow();
 		expect(() => buildEpcPayload({ ...payment, beneficiary: 'A\nB' })).toThrow();
 	});
+	it.each([0, 13, 127])('rejects control character %i in payment text', (code) => {
+		const remittance = 'Invoice' + String.fromCharCode(code) + '123';
+		expect(() => buildEpcPayload({ ...payment, remittance })).toThrow(
+			'Remittance must not contain control characters or line breaks.',
+		);
+	});
+	it('accepts UTF-8 accents in the beneficiary', () => {
+		expect(buildEpcPayload({ ...payment, beneficiary: 'Jörg Müller' }).split('\n')[5]).toBe('Jörg Müller');
+	});
 });
