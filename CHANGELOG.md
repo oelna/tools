@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file. See [standa
 
 
 
+
+## 2026-12-14 — CSS/JS formatter
+
+- Add optional tab indentation to CSS/JS Prettify & Minify, retaining configurable space indentation and existing minification behavior. Add English and German labels and regression tests.
+
 ## 2026-12-11 — Invoices and code formatting
 
 - Add XRechnung Validator (Preflight): local namespace-aware UBL Invoice, UBL CreditNote and CII checks for selected XRechnung 3.0 fields, with a downloadable report. Not full XSD or KoSIT Schematron validation.

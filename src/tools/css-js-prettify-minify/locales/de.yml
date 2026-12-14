@@ -1,0 +1,4 @@
+tools:
+  css-js-prettify-minify:
+    texts:
+      label-use-tabs: Tabulatoren verwenden
