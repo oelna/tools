@@ -83,6 +83,7 @@ const minifyOutput = computed(() =>
 		<n-form-item :label="t('tools.css-js-prettify-minify.texts.label-your-code')">
 			<c-input-text
 				v-model:value="prettifyInput"
+				test-id="css-js-prettify-input"
 				:placeholder="t('tools.css-js-prettify-minify.texts.placeholder-paste-your-code-to-prettify')"
 				rows="10"
 				multiline
@@ -91,7 +92,7 @@ const minifyOutput = computed(() =>
 			/>
 		</n-form-item>
 		<n-form-item :label="t('tools.css-js-prettify-minify.texts.label-prettified-code')">
-			<TextareaCopyable :value="prettifyOutput" :language="selectedLanguage" />
+			<TextareaCopyable data-test-id="css-js-prettified-output" :value="prettifyOutput" :language="selectedLanguage" />
 		</n-form-item>
 	</c-card>
 

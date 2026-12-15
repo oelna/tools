@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file. See [standa
 
 
 
+
+## 2026-12-15 — CSS/JS tab indentation follow-up
+
+- Fix inherited leading space indentation in tab mode. Explicitly select a tab indentation character without modifying whitespace inside strings. Add regression cases for indented snippets and a Chromium clipboard round-trip test.
+
 ## 2026-12-14 — CSS/JS formatter
 
 - Add optional tab indentation to CSS/JS Prettify & Minify, retaining configurable space indentation and existing minification behavior. Add English and German labels and regression tests.
