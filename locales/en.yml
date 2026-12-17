@@ -1589,13 +1589,17 @@ tools:
     title: Color Contrast Checker
     description: Check the WCAG contrast level between two colors
     texts:
+      swap: "Swap colors"
+      pass: "Pass"
+      fail: "Fail"
+      invalid-color: "Use a three- or six-digit hex color, such as #fff or #123456."
       text-very-poor: Very poor
       text-poor: Poor
       text-good: Good
       text-very-good: Very good
       text-super: Super
-      label-forecolor: "Forecolor:"
-      label-backcolor: "Backcolor:"
+      label-forecolor: "Foreground:"
+      label-backcolor: "Background:"
       title-wcag-2-1: WCAG 2.1
       label-wcag-constrast: "WCAG Contrast:"
       label-contrast-quality: "Contrast quality:"
@@ -1608,8 +1612,7 @@ tools:
       title-apca: APCA
       label-apca-constrast: "APCA Contrast:"
       tag-text-that-is-14pt-18-67px-and-bold-or-any-text-bigger-than-18pt-24px-is-defined-as-large-scale-text:
-        Text that is 14pt (18.67px) and bold or any text bigger than 18pt (24px)
-        is defined as large scale text.
+        Large text starts at 24px, or 18.67px for bold text.
   color-wheel:
     title: Color Wheel
     description: Choose a color palette/theme using a wheel and mode

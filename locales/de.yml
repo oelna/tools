@@ -2325,6 +2325,10 @@ tools:
     title: Farbkontrast-Checker
     description: Überprüfen Sie den WCAG-Kontrastgrad zwischen zwei Farben
     texts:
+      swap: "Farben tauschen"
+      pass: "Bestanden"
+      fail: "Nicht bestanden"
+      invalid-color: "Bitte einen drei- oder sechsstelligen Hexwert wie #fff oder #123456 eingeben."
       text-very-poor: Sehr schlecht
       text-poor: Arm
       text-good: Gut
