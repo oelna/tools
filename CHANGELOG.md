@@ -6,6 +6,13 @@ All notable changes to this project will be documented in this file. See [standa
 
 
 
+
+## 2026-12-17 — XRechnung invoice viewer
+
+- Add a readable invoice preview for UBL Invoice, UBL CreditNote and CII: line items, quantities, units, net prices, VAT breakdown, invoice totals, parties, references and payment details.
+- Automatically preview uploaded XML, separate the invoice view from the existing partial preflight checks, and retain JSON export for both. Display declared amounts without recalculation; keep all data local.
+- Add namespace-aware extraction regression tests. No new dependencies. Full KoSIT validation remains outside the scope of this preflight.
+
 ## 2026-12-15 — CSS/JS tab indentation follow-up
 
 - Fix inherited leading space indentation in tab mode. Explicitly select a tab indentation character without modifying whitespace inside strings. Add regression cases for indented snippets and a Chromium clipboard round-trip test.

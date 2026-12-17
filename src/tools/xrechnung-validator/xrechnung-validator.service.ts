@@ -1,27 +1,9 @@
+import { extractInvoice, type InvoiceView } from './invoice-view.service';
+import { NS, read, select } from './invoice-xml';
+
 export const XRECHNUNG_ID = 'urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0';
-const NS = {
-	cbc: 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2',
-	cac: 'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2',
-	rsm: 'urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100',
-	ram: 'urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100',
-	udt: 'urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100',
-};
-
 export type Check = { field: string; label: string; value: string; passed: boolean };
-export type Report = { syntax: string; checks: Check[]; error: string };
-
-function select(root: Element, path: string): Element[] {
-	let nodes = [root];
-	for (const segment of path.split('/')) {
-		const [prefix, local] = segment.split(':');
-		nodes = nodes.flatMap(node => Array.from(node.children).filter(child => child.localName === local && child.namespaceURI === NS[prefix as keyof typeof NS]));
-	}
-	return nodes;
-}
-
-function read(root: Element, path: string): string {
-	return select(root, path)[0]?.textContent?.trim() ?? '';
-}
+export type Report = { syntax: string; checks: Check[]; error: string; invoice?: InvoiceView };
 
 function check(root: Element, checks: Check[], field: string, label: string, path: string, predicate = (value: string) => Boolean(value)) {
 	const value = read(root, path);
@@ -81,7 +63,7 @@ export function inspectXRechnung(xml: string): Report {
 		check(root, checks, 'BT-112', 'Total including VAT', 'cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount');
 		check(root, checks, 'BT-115', 'Amount due', 'cac:LegalMonetaryTotal/cbc:PayableAmount');
 		lines(root, checks, ublCredit ? 'cac:CreditNoteLine' : 'cac:InvoiceLine');
-		return { syntax: ublCredit ? 'UBL CreditNote' : 'UBL Invoice', checks, error: '' };
+		return { syntax: ublCredit ? 'UBL CreditNote' : 'UBL Invoice', checks, error: '', invoice: extractInvoice(root, ublCredit ? 'ubl-credit' : 'ubl') };
 	}
 
 	if (root.localName === 'CrossIndustryInvoice' && root.namespaceURI === NS.rsm) {
@@ -106,7 +88,7 @@ export function inspectXRechnung(xml: string): Report {
 		check(root, checks, 'BT-112', 'Total including VAT', totals + 'ram:GrandTotalAmount');
 		check(root, checks, 'BT-115', 'Amount due', totals + 'ram:DuePayableAmount');
 		lines(root, checks, transaction + 'ram:IncludedSupplyChainTradeLineItem');
-		return { syntax: 'UN/CEFACT CII', checks, error: '' };
+		return { syntax: 'UN/CEFACT CII', checks, error: '', invoice: extractInvoice(root, 'cii') };
 	}
 
 	return failure('Unsupported document root or namespace. Expected UBL Invoice, UBL CreditNote or UN/CEFACT CrossIndustryInvoice.');
