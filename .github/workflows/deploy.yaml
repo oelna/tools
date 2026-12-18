@@ -21,7 +21,7 @@ permissions:
 on:
   push:
     branches:
-      - chore/all-my-stuffs
+      - main
   pull_request:
   workflow_dispatch:
 
