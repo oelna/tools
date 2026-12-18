@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import IconTools from '~icons/tabler/tools';
 import Coffee from '~icons/tabler/coffee';
 import Home2 from '~icons/tabler/home-2';
 import Menu2 from '~icons/tabler/menu-2';
@@ -102,7 +103,10 @@ const tools = computed<ToolCategory[]>(() => [
           <NIcon size="25" :component="Menu2" />
         </c-button>
 
-        <c-tooltip :tooltip="$t('home.home')" position="bottom">
+        <RouterLink v-if="styleStore.compact" class="directory-brand" to="/" :aria-label="$t('home.home')">
+          <NIcon :component="IconTools" size="22" /> <span>IT Tools</span>
+        </RouterLink>
+        <c-tooltip v-else :tooltip="$t('home.home')" position="bottom">
           <c-button to="/" circle variant="text" :aria-label="$t('home.home')">
             <NIcon size="25" :component="Home2" />
           </c-button>
@@ -110,7 +114,7 @@ const tools = computed<ToolCategory[]>(() => [
 
         <c-tooltip :tooltip="$t('home.uiLib')" position="bottom">
           <c-button
-            v-if="config.app.env === 'development'"
+            v-if="!styleStore.compact && config.app.env === 'development'"
             to="/c-lib"
             circle
             variant="text"
@@ -137,7 +141,7 @@ const tools = computed<ToolCategory[]>(() => [
             class="support-button"
             :bordered="false"
           >
-            <span v-if="!styleStore.isSmallScreen" mr-2>{{ $t('home.buyMeACoffee') }}</span>
+            <span v-if="!styleStore.isSmallScreen && !styleStore.compact" mr-2>{{ $t('home.buyMeACoffee') }}</span>
             <NIcon :component="Coffee" />
           </c-button>
         </c-tooltip>

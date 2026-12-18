@@ -26,6 +26,7 @@ function toggleFavorite(event: MouseEvent) {
 <template>
   <c-tooltip :tooltip="isFavorite ? $t('favoriteButton.remove') : $t('favoriteButton.add')">
     <c-button
+      :aria-label="isFavorite ? $t('favoriteButton.remove') : $t('favoriteButton.add')"
       variant="text"
       circle
       :type="buttonType"

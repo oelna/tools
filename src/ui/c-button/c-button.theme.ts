@@ -1,6 +1,5 @@
 import { darken, lighten } from '../color/color.models';
-import { defineThemes } from '../theme/theme.models';
-import { appThemes } from '../theme/themes';
+import { defineTheme } from '../theme/theme.models';
 
 function createState({
   textColor,
@@ -25,9 +24,7 @@ function createState({
   };
 }
 
-function createTheme({ style }: { style: 'light' | 'dark' }) {
-  const theme = appThemes[style];
-
+export const useTheme = defineTheme((theme) => {
   return {
     size: {
       small: {
@@ -97,9 +94,4 @@ function createTheme({ style }: { style: 'light' | 'dark' }) {
       }),
     },
   };
-}
-
-export const { useTheme } = defineThemes({
-  dark: createTheme({ style: 'dark' }),
-  light: createTheme({ style: 'light' }),
 });

@@ -1,5 +1,4 @@
-import { defineThemes } from '../theme/theme.models';
-import { appThemes } from '../theme/themes';
+import { defineTheme } from '../theme/theme.models';
 
 const sizes = {
   small: {
@@ -16,45 +15,12 @@ const sizes = {
   },
 };
 
-export const { useTheme } = defineThemes({
-  dark: {
-    sizes,
-
-    backgroundColor: '#333333',
-    borderColor: '#333333',
-    dropdownShadow: 'rgba(0, 0, 0, 0.2) 0px 8px 24px',
-
-    option: {
-      hover: {
-        backgroundColor: '#444444',
-      },
-      active: {
-        textColor: appThemes.dark.primary.color,
-      },
-    },
-
-    focus: {
-      backgroundColor: '#1ea54c1a',
-    },
+export const useTheme = defineTheme(({ field, primary }, dark) => ({
+  ...field,
+  sizes,
+  dropdownShadow: dark ? 'rgba(0, 0, 0, 0.2) 0px 8px 24px' : 'rgba(149, 157, 165, 0.2) 0px 8px 24px',
+  option: {
+    hover: { backgroundColor: field.hover },
+    active: { textColor: primary.color },
   },
-  light: {
-    sizes,
-
-    backgroundColor: '#ffffff',
-    borderColor: '#e0e0e69e',
-    dropdownShadow: 'rgba(149, 157, 165, 0.2) 0px 8px 24px',
-
-    option: {
-      hover: {
-        backgroundColor: '#eee',
-      },
-      active: {
-        textColor: appThemes.light.primary.color,
-      },
-    },
-
-    focus: {
-      backgroundColor: '#ffffff',
-    },
-  },
-});
+}));

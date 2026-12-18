@@ -8,11 +8,26 @@ import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 import HomeCustom from './Home.custom.vue';
 import { useToolStore } from '@/tools/tools.store';
+import { useStyleStore } from '@/stores/style.store';
 import { config } from '@/config';
 
 const { t } = useI18n();
 
 const toolStore = useToolStore();
+const style = useStyleStore();
+const category = ref('');
+const groups = computed(() => {
+  const newest = toolStore.newTools;
+  return newest.length
+    ? [{ name: t('home.categories.newestTools'), components: newest }, ...toolStore.toolsByCategory]
+    : toolStore.toolsByCategory;
+});
+const selectedGroup = computed(() => groups.value.find((group) => group.name === category.value));
+const shortcuts = computed(() =>
+  ['web', 'development', 'converters', 'text', 'images']
+    .map((key) => t(`tools.categories.${key}`))
+    .filter((name) => groups.value.some((group) => group.name === name)),
+);
 const desc = t(
   'home.page.text.collection-of-handy-online-tools-for-developers-with-great-ux-it-tools-is-a-free-and-open-source-collection-of-handy-online-tools-for-developers-and-people-working-in-it',
 );
@@ -82,6 +97,22 @@ const TOOLS_PER_BATCH = TOOLS_PER_ROW * ROWS_PER_BATCH; // 32 tools per batch
 const visibleToolsCount = ref(TOOLS_PER_BATCH); // Start with first batch
 let loadingObserver: IntersectionObserver | null = null;
 
+const visibleGroups = computed(() => {
+  if (selectedGroup.value) {
+    return [selectedGroup.value];
+  }
+  let remaining = visibleToolsCount.value;
+  const result = [];
+  for (const group of toolStore.toolsByCategory) {
+    if (remaining <= 0) {
+      break;
+    }
+    result.push({ name: group.name, components: group.components.slice(0, remaining) });
+    remaining -= group.components.length;
+  }
+  return result;
+});
+
 // Computed property for visible tools
 const visibleTools = computed(() => {
   return toolStore.tools.slice(0, visibleToolsCount.value);
@@ -143,8 +174,29 @@ onUnmounted(() => {
         </ColoredCard>
       </div>
 
+      <template v-if="style.compact">
+        <h1>{{ t('home.subtitle') }}</h1>
+        <nav class="directory-nav" :aria-label="t('about.tools.category')">
+          <button :aria-pressed="!selectedGroup" @click="category = ''">{{ t('home.categories.allTools') }}</button>
+          <button
+            v-for="name in shortcuts"
+            :key="name"
+            :aria-pressed="selectedGroup?.name === name"
+            @click="category = name"
+          >
+            {{ name }}
+          </button>
+          <select v-model="category" :aria-label="t('about.tools.category')">
+            <option value="">{{ t('about.tools.category') }}</option>
+            <option v-for="group in groups" :key="group.name" :value="group.name">
+              {{ group.name }} ({{ group.components.length }})
+            </option>
+          </select>
+        </nav>
+      </template>
+
       <transition name="height">
-        <div v-if="toolStore.favoriteTools.length > 0">
+        <div v-if="toolStore.favoriteTools.length > 0 && !(style.compact && selectedGroup)">
           <h3 class="mb-5px mt-25px font-500 text-neutral-400">
             {{ $t('home.categories.favoriteTools') }}
             <c-tooltip :tooltip="$t('home.categories.favoritesDndToolTip')">
@@ -167,7 +219,7 @@ onUnmounted(() => {
         </div>
       </transition>
 
-      <div v-if="toolStore.newTools.length > 0">
+      <div v-if="toolStore.newTools.length > 0 && !style.compact">
         <h3 class="mb-5px mt-25px font-500 text-neutral-400">
           {{ t('home.categories.newestTools') }}
         </h3>
@@ -180,15 +232,31 @@ onUnmounted(() => {
         <HomeCustom />
       </Suspense>
 
-      <h3 class="mb-5px mt-25px font-500 text-neutral-400">
-        {{ $t('home.categories.allTools') }}
-      </h3>
-      <div class="grid grid-cols-1 gap-12px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
-        <ToolCard v-for="tool in visibleTools" :key="tool.name" :tool="tool" />
-      </div>
+      <template v-if="style.compact">
+        <section v-for="group in visibleGroups" :key="group.name">
+          <h2>{{ group.name }}</h2>
+          <div class="grid">
+            <ToolCard v-for="tool in group.components" :key="tool.path" :tool="tool" />
+          </div>
+        </section>
+      </template>
+      <template v-else>
+        <h3 class="mb-5px mt-25px font-500 text-neutral-400">
+          {{ t('home.categories.allTools') }}
+        </h3>
+        <div class="grid grid-cols-1 gap-12px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
+          <ToolCard v-for="tool in visibleTools" :key="tool.name" :tool="tool" />
+        </div>
+      </template>
 
       <!-- Loading indicator when more tools are coming -->
-      <div v-if="visibleToolsCount < toolStore.tools.length" data-loading-indicator mt-6 text-center>
+      <div
+        v-if="visibleToolsCount < toolStore.tools.length"
+        v-show="!style.compact || !selectedGroup"
+        data-loading-indicator
+        mt-6
+        text-center
+      >
         <div text-14px op-70>
           {{ t('home.loading-more-tools') }} <span>({{ visibleTools.length }}/{{ toolStore.tools.length }})</span>
         </div>

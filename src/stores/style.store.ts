@@ -1,8 +1,8 @@
-import { useColorMode, useMediaQuery, usePreferredDark } from '@vueuse/core';
+import { useColorMode, useMediaQuery, usePreferredDark, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { type Ref, computed, watch } from 'vue';
 import { useITStorage } from '@/composable/queryParams';
-import { darkThemeOverrides, lightThemeOverrides } from '@/themes';
+import { resolveTheme, themes } from '@/themes';
 
 export const useStyleStore = defineStore('style', {
   state: () => {
@@ -15,27 +15,38 @@ export const useStyleStore = defineStore('style', {
       themeMode.value = isDarkTheme.value ? 'light' : 'dark';
     };
     const isSmallScreen = useMediaQuery('(max-width: 700px)');
-    const isMenuCollapsed = useITStorage('isMenuCollapsed', isSmallScreen.value) as Ref<boolean>;
+    const originalMenu = useITStorage('isMenuCollapsed', isSmallScreen.value) as Ref<boolean>;
 
-    watch(isSmallScreen, (v) => (isMenuCollapsed.value = v));
-
-    // Keep browser UI (iOS Safari chrome, PWA title bar) matching the app background
-    watch(
-      isDarkTheme,
-      (isDark) => {
-        // Cast: naive-ui's Layout override type resolves to '{}' under
-        // tsconfig.vitest.json, even though the value is a plain color string
-        const themeColor = (isDark ? darkThemeOverrides.Layout?.color : lightThemeOverrides.Layout?.color) as
-          | string
-          | undefined;
-        document
-          .querySelector('meta[name="theme-color"]')
-          ?.setAttribute('content', themeColor ?? (isDark ? '#1c1c1c' : '#f1f5f9'));
+    const preference = useStorage('it-tools-theme', 'original');
+    const themeId = computed({
+      get: () => resolveTheme(preference.value),
+      set: (value: string) => {
+        preference.value = resolveTheme(value);
       },
-      { immediate: true },
-    );
+    });
+    const mode = computed<'light' | 'dark'>(() => (isDarkTheme.value ? 'dark' : 'light'));
+    const compact = computed(() => themes[themeId.value].compact);
+    // The compact header starts with the directory closed. Preserve the
+    // original sidebar preference independently when switching designs.
+    const compactMenu = ref(true);
+    const menu = computed(() => (compact.value ? compactMenu : originalMenu));
+    const isMenuCollapsed = computed({
+      get: () => menu.value.value,
+      set: (value: boolean) => {
+        menu.value.value = value;
+      },
+    });
+    watch(isSmallScreen, (small) => {
+      originalMenu.value = small;
+      compactMenu.value = true;
+    });
+    const overrides = computed(() => themes[themeId.value].overrides[mode.value]);
 
     return {
+      themeId,
+      mode,
+      compact,
+      overrides,
       themeMode,
       isDarkTheme,
       toggleDark,

@@ -32,7 +32,6 @@ function swapColors() {
       <label :for="color.label">{{ t(`tools.color-contrast-checker.texts.${color.label}`) }}</label>
       <div flex gap-2 mt-1>
         <n-color-picker
-          style="width: 80px"
           :value="normalizeHex(color.value) ?? '#000'"
           :modes="['hex']"
           :show-alpha="false"
@@ -85,7 +84,11 @@ function swapColors() {
           </table>
         </div>
         <p>
-          {{ t('tools.color-contrast-checker.texts.tag-text-that-is-14pt-18-67px-and-bold-or-any-text-bigger-than-18pt-24px-is-defined-as-large-scale-text') }}
+          {{
+            t(
+              'tools.color-contrast-checker.texts.tag-text-that-is-14pt-18-67px-and-bold-or-any-text-bigger-than-18pt-24px-is-defined-as-large-scale-text',
+            )
+          }}
         </p>
       </c-card>
       <c-card :title="t('tools.color-contrast-checker.texts.title-apca')">

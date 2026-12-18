@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useStyleStore } from '@/stores/style.store';
 import World from '~icons/tabler/world';
 import { useThemeVars } from 'naive-ui';
 import FavoriteButton from './FavoriteButton.vue';
@@ -6,11 +7,23 @@ import type { Tool } from '@/tools/tools.types';
 
 const props = defineProps<{ tool: Tool & { category: string } }>();
 const { tool } = toRefs(props);
+const style = useStyleStore();
 const theme = useThemeVars();
 </script>
 
 <template>
-  <router-link :to="tool.path" class="it-tool-link decoration-none">
+  <article v-if="style.compact" class="directory-tile">
+    <router-link :to="tool.path" class="it-tool-link">
+      <span class="tile-icon"><n-icon size="22" :component="tool.icon" /></span>
+      <span>
+        <strong>{{ tool.name }} <World v-if="tool.externAccessDescription" class="tool-privacy-icon" /></strong>
+        <small v-if="tool.isNew">{{ $t('toolCard.new') }}</small>
+        <span class="tile-description">{{ tool.description }}</span>
+      </span>
+    </router-link>
+    <FavoriteButton class="tile-favorite" :tool="tool" />
+  </article>
+  <router-link v-else :to="tool.path" class="it-tool-link decoration-none">
     <c-card class="h-full transition transition-duration-0.5s !border-2px !hover:border-primary">
       <div flex items-center justify-between>
         <n-icon class="text-neutral-400 dark:text-neutral-600" size="40" :component="tool.icon" />

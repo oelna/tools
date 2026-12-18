@@ -111,7 +111,7 @@ function activateOption(option: PaletteOption) {
 </script>
 
 <template>
-  <div flex-1>
+  <div class="command-search" flex-1>
     <c-button w-full important:justify-start @click="isModalOpen = true">
       <span flex items-center gap-3 op-40>
         <icon-mdi-search />

@@ -8,15 +8,21 @@
       html.dark { color-scheme: dark; }
       html, body { background-color: #f1f5f9; }
       html.dark, html.dark body { background-color: #1c1c1c; }
+      html[data-theme="clean"], html[data-theme="clean"] body { background-color: #f6f7fb; }
+      html.dark[data-theme="clean"], html.dark[data-theme="clean"] body { background-color: #0f1218; }
     </style>
     <script>
       (function () {
         try {
+          if (localStorage.getItem('it-tools-theme') === 'clean') {
+            document.documentElement.dataset.theme = 'clean';
+          }
           var mode = localStorage.getItem('vueuse-color-scheme') || 'auto';
           if (mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1c1c1c');
           }
+          var background = getComputedStyle(document.documentElement).backgroundColor;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', background);
         }
         catch (e) {}
       })();

@@ -37,6 +37,7 @@ home:
     lightMode: Hellmodus
     mode: Wechseln zwischen dunklem/hellem Modus
     language: Sprache
+    design: Design
     themeSystem: System
     themeLight: Licht
     themeDark: Dunkel

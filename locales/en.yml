@@ -115,6 +115,7 @@ home:
     mode: Toggle dark/light mode
     aboutLabel: About
     language: Language
+    design: Theme
     themeSystem: System
     themeLight: Light
     themeDark: Dark

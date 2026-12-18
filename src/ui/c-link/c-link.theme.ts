@@ -1,39 +1,10 @@
-import { defineThemes } from '../theme/theme.models';
-import { appThemes } from '../theme/themes';
+import { defineTheme } from '../theme/theme.models';
 
-export const { useTheme } = defineThemes({
-  dark: {
-    default: {
-      textColor: appThemes.dark.primary.color,
-
-      hover: {
-        textColor: appThemes.dark.primary.colorHover,
-      },
-
-      pressed: {
-        textColor: appThemes.dark.primary.colorPressed,
-      },
-
-      outline: {
-        color: appThemes.dark.primary.color,
-      },
-    },
+export const useTheme = defineTheme(({ primary }) => ({
+  default: {
+    textColor: primary.color,
+    hover: { textColor: primary.colorHover },
+    pressed: { textColor: primary.colorPressed },
+    outline: { color: primary.color },
   },
-  light: {
-    default: {
-      textColor: appThemes.light.primary.color,
-
-      hover: {
-        textColor: appThemes.light.primary.colorHover,
-      },
-
-      pressed: {
-        textColor: appThemes.light.primary.colorPressed,
-      },
-
-      outline: {
-        color: appThemes.light.primary.color,
-      },
-    },
-  },
-});
+}));

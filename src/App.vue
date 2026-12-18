@@ -2,7 +2,6 @@
 import { RouterView, useRoute } from 'vue-router';
 import { NGlobalStyle, NMessageProvider, NNotificationProvider, darkTheme } from 'naive-ui';
 import { get } from '@vueuse/core';
-import { darkThemeOverrides, lightThemeOverrides } from './themes';
 import BaseLayout from './layouts/base.layout.vue';
 import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
@@ -14,32 +13,22 @@ const layout = computed(() => route?.meta?.layout ?? layouts.base);
 const styleStore = useStyleStore();
 
 const theme = computed(() => (styleStore.isDarkTheme ? darkTheme : null));
-const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrides : lightThemeOverrides));
-
 const { locale } = useI18n();
 
 const colorPalette = useAppTheme();
 
-// Create CSS custom properties for the color palette
-const cssVars = computed(() => ({
-  '--loading-background-color': colorPalette.value.loading_background,
-}));
-
-// Apply CSS variables to the document root - batch updates to avoid thrashing
-let pendingCssUpdate = false;
 watchEffect(() => {
-  if (pendingCssUpdate) {
-    return;
-  }
-
-  pendingCssUpdate = true;
-  requestAnimationFrame(() => {
-    const root = document.documentElement;
-    Object.entries(cssVars.value).forEach(([key, value]) => {
-      root.style.setProperty(key, value);
-    });
-    pendingCssUpdate = false;
-  });
+  const root = document.documentElement;
+  const palette = colorPalette.value;
+  root.dataset.theme = styleStore.themeId;
+  root.style.setProperty('--loading-background-color', palette.loading_background);
+  root.style.setProperty('--tool-accent', palette.primary.color);
+  root.style.setProperty('--tool-tint', palette.primary.colorFaded);
+  root.style.setProperty('--tool-text', palette.text.baseColor);
+  root.style.setProperty('--tool-muted', palette.text.mutedColor);
+  root.style.setProperty('--tool-surface', palette.card.backgroundColor);
+  root.style.setProperty('--tool-border', palette.card.borderColor);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', palette.loading_background);
 });
 
 locale.value = get(getITToolsSetting('default_locale', locale.value));
@@ -48,7 +37,7 @@ syncRef(locale, useStorage('locale', locale));
 </script>
 
 <template>
-  <n-config-provider :theme="theme" :theme-overrides="themeOverrides">
+  <n-config-provider :theme="theme" :theme-overrides="styleStore.overrides">
     <NGlobalStyle />
     <NMessageProvider placement="bottom">
       <NNotificationProvider placement="bottom-right">

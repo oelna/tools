@@ -6,9 +6,11 @@ import IconCheck from '~icons/tabler/check';
 import IconDeviceDesktop from '~icons/tabler/device-desktop';
 import IconInfoCircle from '~icons/tabler/info-circle';
 import IconLanguage from '~icons/tabler/language';
+import IconPalette from '~icons/tabler/palette';
 import IconMoon from '~icons/tabler/moon';
 import IconSun from '~icons/tabler/sun';
 import { appLocales } from '@/plugins/i18n.plugin';
+import { themes, resolveTheme } from '@/themes';
 import { useStyleStore } from '@/stores/style.store';
 
 const styleStore = useStyleStore();
@@ -79,6 +81,19 @@ function containLanguageMenuScroll(event: WheelEvent) {
   }
 }
 
+const designOptions = computed(() =>
+  Object.entries(themes).map(([key, design]) => ({
+    key,
+    label: optionLabel(design.name, styleStore.themeId === key),
+    icon: styleStore.themeId === key ? renderIcon(IconCheck) : undefined,
+  })),
+);
+
+function onDesignSelect(key: string) {
+  styleStore.themeId = resolveTheme(key);
+  closeMenuOnSmallScreen();
+}
+
 const themeOptions = computed(() => [
   {
     key: 'auto',
@@ -131,6 +146,12 @@ function closeMenuOnSmallScreen() {
       <n-icon size="25" :component="IconInfoCircle" />
     </c-button>
   </c-tooltip>
+
+  <n-dropdown :options="designOptions" trigger="click" @select="onDesignSelect">
+    <c-button circle variant="text" :aria-label="t('home.nav.design')" :title="t('home.nav.design')">
+      <n-icon size="25" :component="IconPalette" />
+    </c-button>
+  </n-dropdown>
 
   <n-dropdown :options="themeOptions" trigger="click" @select="onThemeSelect">
     <c-button circle variant="text" :aria-label="t('home.nav.mode')">
