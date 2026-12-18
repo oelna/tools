@@ -2,6 +2,7 @@
 import { useStyleStore } from '@/stores/style.store';
 import World from '~icons/tabler/world';
 import { useThemeVars } from 'naive-ui';
+import ToolIcon from './ToolIcon.vue';
 import FavoriteButton from './FavoriteButton.vue';
 import type { Tool } from '@/tools/tools.types';
 
@@ -14,7 +15,9 @@ const theme = useThemeVars();
 <template>
   <article v-if="style.compact" class="directory-tile">
     <router-link :to="tool.path" class="it-tool-link">
-      <span class="tile-icon"><n-icon size="22" :component="tool.icon" /></span>
+      <span class="tile-icon"
+        ><n-icon size="22"><ToolIcon :icon="tool.icon" /></n-icon
+      ></span>
       <span>
         <strong>{{ tool.name }} <World v-if="tool.externAccessDescription" class="tool-privacy-icon" /></strong>
         <small v-if="tool.isNew">{{ $t('toolCard.new') }}</small>
@@ -26,7 +29,7 @@ const theme = useThemeVars();
   <router-link v-else :to="tool.path" class="it-tool-link decoration-none">
     <c-card class="h-full transition transition-duration-0.5s !border-2px !hover:border-primary">
       <div flex items-center justify-between>
-        <n-icon class="text-neutral-400 dark:text-neutral-600" size="40" :component="tool.icon" />
+        <n-icon class="text-neutral-400 dark:text-neutral-600" size="40"><ToolIcon :icon="tool.icon" /></n-icon>
 
         <div flex items-center gap-8px>
           <div

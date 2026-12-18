@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DeviceDesktop from '~icons/tabler/device-desktop';
 import World from '~icons/tabler/world';
+import ToolIcon from '@/components/ToolIcon.vue';
 import type { PaletteOption } from '../command-palette.types';
 
 const props = withDefaults(defineProps<{ option: PaletteOption; selected?: boolean }>(), {
@@ -32,7 +33,7 @@ const { selected } = toRefs(props);
     hover:text-white
     @click="() => emit('activated', option)"
   >
-    <component :is="option.icon" v-if="option.icon" mr-3 h-30px w-30px shrink-0 op-50 />
+    <ToolIcon v-if="option.icon" :icon="option.icon" mr-3 h-30px w-30px shrink-0 op-50 />
 
     <div flex-1 overflow-hidden>
       <div truncate font-bold lh-tight op-90>

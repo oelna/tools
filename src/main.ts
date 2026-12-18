@@ -25,13 +25,36 @@ import { toolsSettings } from './tools-settings';
 
 import store from './tools/pomodoro-timer/app/store';
 
-window.addEventListener('vite:preloadError', (event: Event) => {
-  console.error('Vite preload error, forcing page reload:', event);
-  event.preventDefault(); // Prevent the original error from being thrown again
-  // Deferred: Firefox also fires this event for preloads cancelled by a user
-  // navigation, and an immediate reload would race (and abort) that navigation.
-  // If the page is really navigating away, its timers die with it and no reload
-  // happens; on a genuine chunk-load failure the reload still runs.
+// Vite reports every failed dynamic import, including optional sidebar icons.
+// Let the importing component handle the rejection. Only a failed route can
+// warrant reloading to pick up a newer deployment.
+const preloadErrors = new WeakSet<object>();
+window.addEventListener('vite:preloadError', (event) => {
+  if (event.payload instanceof Error) {
+    preloadErrors.add(event.payload);
+  }
+});
+
+router.onError((error) => {
+  console.error('Navigation failed:', error);
+  if (!preloadErrors.has(error)) {
+    return;
+  }
+
+  // A persistent failure (offline, blocked script, etc.) must survive a reload
+  // without triggering another one. The entry URL changes with each build.
+  const key = `it-tools:preload-retry:${appBaseUrl}`;
+  try {
+    if (sessionStorage.getItem(key) === import.meta.url) {
+      return;
+    }
+    sessionStorage.setItem(key, import.meta.url);
+  } catch {
+    // Without a durable guard, a reload could loop.
+    return;
+  }
+
+  // Let a navigation away finish first if it cancelled the import in Firefox.
   setTimeout(() => window.location.reload(), 100);
 });
 

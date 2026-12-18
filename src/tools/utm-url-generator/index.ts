@@ -7,7 +7,7 @@ export const tool = defineTool({
   description: t('tools.utm-url-generator.description'),
   keywords: ['utm', 'url', 'generator'],
   component: () => import('./utm-url-generator.vue'),
-  icon: defineAsyncComponent(() => import('@vicons/tabler/es/Ad')),
+  icon: defineAsyncComponent(() => import('@vicons/tabler/es/Link')),
   createdAt: new Date('2024-03-15'),
   category: 'Web',
 });
